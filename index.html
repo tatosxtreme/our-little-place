@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para ti ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Canvas para estrellas -->
+  <canvas id="stars"></canvas>
+
+  <!-- Corazones flotantes -->
+  <div id="hearts-container"></div>
+
+  <!-- Confeti -->
+  <div id="confetti-container"></div>
+
+  <!-- ======================== PANTALLA 1 ======================== -->
+  <div class="screen active" id="screen-1">
+    <div class="screen-content">
+      <p class="eyebrow">para ti, especialmente</p>
+      <h1 class="typewriter" id="greeting">Hola ❤️</h1>
+      <p class="subtitle fade-in-delay">Hay algo que llevo varios días queriendo preguntarte...</p>
+      <button class="btn-main" onclick="goTo(2)">Comenzar</button>
+    </div>
+  </div>
+
+  <!-- ======================== PANTALLA 2 ======================== -->
+  <div class="screen" id="screen-2">
+    <div class="screen-content letter-content">
+      <p class="letter-line" style="--delay: 0.2s">Desde que llegaste,</p>
+      <p class="letter-line italic" style="--delay: 0.8s">Instagram se convirtió en uno de mis lugares favoritos del día.</p>
+      <p class="letter-line" style="--delay: 1.6s">Porque siempre existe la posibilidad<br>de encontrar un mensaje tuyo.</p>
+      <p class="letter-line spacer" style="--delay: 2.4s">Pero...</p>
+      <p class="letter-line" style="--delay: 3.0s">Siento que ya es momento<br>de dar un pequeño paso más.</p>
+      <button class="btn-main delayed-btn" onclick="goTo(3)" style="--delay: 3.8s">Sigue...</button>
+    </div>
+  </div>
+
+  <!-- ======================== PANTALLA 3 ======================== -->
+  <div class="screen" id="screen-3">
+    <div class="screen-content">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <p class="phone-label">Nuevo contacto</p>
+          <p class="phone-name" id="phone-typewriter">❤️</p>
+        </div>
+      </div>
+      <p class="subtitle fade-in-delay-2">Me gustaría guardar tu nombre aquí...</p>
+      <button class="btn-main delayed-btn-2" onclick="goTo(4)">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ======================== PANTALLA 4 ======================== -->
+  <div class="screen" id="screen-4">
+    <div class="screen-content letter-content">
+      <p class="letter-line" style="--delay: 0.2s">No quiero tu número porque sí.</p>
+      <p class="letter-line italic" style="--delay: 1.0s">Lo quiero porque me emociona la idea<br>de poder escribirte un <em>"buenos días"</em>,</p>
+      <p class="letter-line" style="--delay: 1.8s">mandarte memes, contarte cómo va mi día,<br>escuchar cómo estuvo el tuyo.</p>
+      <p class="letter-line" style="--delay: 2.6s">Porque siento que WhatsApp puede convertirse<br>en otro lugar donde construir recuerdos contigo.</p>
+      <p class="letter-line big-question" style="--delay: 3.4s">¿Me regalarías tu número?</p>
+      <div class="buttons-row delayed-btn" style="--delay: 4.0s">
+        <button class="btn-yes" onclick="goTo(5)">💚 Claro que sí</button>
+        <button class="btn-no" id="btn-no">🙈 Déjame pensarlo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PANTALLA 5 ======================== -->
+  <div class="screen" id="screen-5">
+    <div class="screen-content">
+      <div class="glass-card">
+        <p class="card-title">Tu número ❤️</p>
+        <p class="card-sub">Solo yo lo veré, lo prometo.</p>
+        <input
+          type="tel"
+          id="phone-input"
+          class="phone-field"
+          placeholder="Ej: 4771234567"
+          maxlength="15"
+        />
+        <button class="btn-send" onclick="enviarNumero()">Enviar ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PANTALLA 6 — GRACIAS ======================== -->
+  <div class="screen" id="screen-6">
+    <div class="screen-content">
+      <div class="thanks-content">
+        <p class="thanks-emoji">💌</p>
+        <h2 class="thanks-title">¡Gracias!</h2>
+        <p class="thanks-text">Prometo no spamearte...</p>
+        <p class="thanks-text italic">Bueno...</p>
+        <p class="thanks-text italic">Tal vez unos cuantos <em>"¿Ya comiste?"</em> ❤️</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="bg-music" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
